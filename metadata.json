@@ -1,0 +1,6 @@
+{
+  "name": "FUBSY POINT",
+  "description": "Fubsy Point — Your Trusted Service Point. Native Android app with 16 service studios, Bengali & English support, department & franchise management, provider approvals, bookings, payments, and owner dashboard.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,361 @@
+{
+  "entities": {
+    "AdminRecord": {
+      "title": "AdminRecord",
+      "description": "Registry of platform owner and administrator UIDs.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Firebase Auth UID of the admin." },
+        "email": { "type": "string", "description": "Verified email address." },
+        "level": { "type": "string", "enum": ["OWNER", "ADMIN"] },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp." }
+      },
+      "required": ["userId", "email", "level", "createdAt"]
+    },
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Customer, Service Provider, Admin, or Owner profile document.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "fullName": { "type": "string" },
+        "email": { "type": "string" },
+        "phone": { "type": "string" },
+        "city": { "type": "string" },
+        "role": { "type": "string", "enum": ["CUSTOMER", "PROVIDER", "FRANCHISE", "DEPARTMENT", "ADMIN", "OWNER"] },
+        "providerStatus": { "type": "string", "enum": ["NONE", "PENDING", "APPROVED", "REJECTED"] },
+        "businessName": { "type": "string" },
+        "photoUrl": { "type": "string" },
+        "bio": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "fullName", "email", "role", "providerStatus", "createdAt", "updatedAt"]
+    },
+    "StudioCategory": {
+      "title": "StudioCategory",
+      "description": "Configurable Fubsy Point studio registry item managed via Main Owner Studio Builder (32 initial studios).",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "banglaName": { "type": "string" },
+        "description": { "type": "string" },
+        "iconKey": { "type": "string" },
+        "sortOrder": { "type": "integer" },
+        "startingPrice": { "type": "number" },
+        "active": { "type": "boolean" },
+        "featured": { "type": "boolean" },
+        "moduleKey": { "type": "string" },
+        "bannerUrl": { "type": "string" },
+        "requiredDocs": { "type": "string" },
+        "apiIntegrationKey": { "type": "string" },
+        "assignedDepartmentId": { "type": "string" },
+        "customerVisible": { "type": "boolean" },
+        "providerVisible": { "type": "boolean" },
+        "requiresBooking": { "type": "boolean" },
+        "requiresPayment": { "type": "boolean" },
+        "published": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "description", "iconKey", "sortOrder", "startingPrice", "active", "featured", "createdAt", "updatedAt"]
+    },
+    "StudioService": {
+      "title": "StudioService",
+      "description": "A bookable studio or creative service listed by an approved provider.",
+      "type": "object",
+      "properties": {
+        "providerId": { "type": "string" },
+        "providerName": { "type": "string" },
+        "categoryId": { "type": "string" },
+        "categoryName": { "type": "string" },
+        "title": { "type": "string" },
+        "description": { "type": "string" },
+        "pricePerHour": { "type": "number" },
+        "capacity": { "type": "integer" },
+        "location": { "type": "string" },
+        "amenities": { "type": "string" },
+        "imageUrl": { "type": "string" },
+        "active": { "type": "boolean" },
+        "featured": { "type": "boolean" },
+        "rating": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["providerId", "providerName", "categoryId", "categoryName", "title", "description", "pricePerHour", "capacity", "location", "active", "featured", "rating", "createdAt", "updatedAt"]
+    },
+    "ProviderApplication": {
+      "title": "ProviderApplication",
+      "description": "Service provider verification and approval request reviewed by Owner/Admin.",
+      "type": "object",
+      "properties": {
+        "providerId": { "type": "string" },
+        "applicantName": { "type": "string" },
+        "businessName": { "type": "string" },
+        "city": { "type": "string" },
+        "phone": { "type": "string" },
+        "categorySummary": { "type": "string" },
+        "portfolioNote": { "type": "string" },
+        "status": { "type": "string", "enum": ["PENDING", "APPROVED", "REJECTED"] },
+        "reviewNote": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["providerId", "applicantName", "businessName", "city", "phone", "categorySummary", "status", "createdAt", "updatedAt"]
+    },
+    "StudioBooking": {
+      "title": "StudioBooking",
+      "description": "A customer reservation for a provider studio service.",
+      "type": "object",
+      "properties": {
+        "bookingCode": { "type": "string" },
+        "customerId": { "type": "string" },
+        "customerName": { "type": "string" },
+        "providerId": { "type": "string" },
+        "providerName": { "type": "string" },
+        "serviceId": { "type": "string" },
+        "serviceTitle": { "type": "string" },
+        "categoryId": { "type": "string" },
+        "categoryName": { "type": "string" },
+        "bookingDate": { "type": "string" },
+        "timeSlot": { "type": "string" },
+        "hours": { "type": "integer" },
+        "totalAmount": { "type": "number" },
+        "status": { "type": "string", "enum": ["PENDING", "CONFIRMED", "COMPLETED", "CANCELLED", "REJECTED"] },
+        "paymentStatus": { "type": "string", "enum": ["UNPAID", "PAID", "REFUNDED"] },
+        "paymentMethod": { "type": "string", "enum": ["UPI", "CARD", "BANK_TRANSFER", "CASH"] },
+        "notes": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["bookingCode", "customerId", "customerName", "providerId", "providerName", "serviceId", "serviceTitle", "categoryId", "categoryName", "bookingDate", "timeSlot", "hours", "totalAmount", "status", "paymentStatus", "paymentMethod", "createdAt", "updatedAt"]
+    },
+    "PaymentRecord": {
+      "title": "PaymentRecord",
+      "description": "Payment ledger transaction linked to a studio booking.",
+      "type": "object",
+      "properties": {
+        "bookingId": { "type": "string" },
+        "customerId": { "type": "string" },
+        "customerName": { "type": "string" },
+        "providerId": { "type": "string" },
+        "providerName": { "type": "string" },
+        "serviceTitle": { "type": "string" },
+        "amount": { "type": "number" },
+        "platformFee": { "type": "number" },
+        "providerNet": { "type": "number" },
+        "method": { "type": "string", "enum": ["UPI", "CARD", "BANK_TRANSFER", "CASH"] },
+        "status": { "type": "string", "enum": ["PENDING", "COMPLETED", "REFUNDED", "FAILED"] },
+        "referenceCode": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["bookingId", "customerId", "customerName", "providerId", "providerName", "serviceTitle", "amount", "platformFee", "providerNet", "method", "status", "referenceCode", "createdAt", "updatedAt"]
+    },
+    "NotificationItem": {
+      "title": "NotificationItem",
+      "description": "In-app notification delivered to a specific user.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "title": { "type": "string" },
+        "body": { "type": "string" },
+        "type": { "type": "string", "enum": ["BOOKING", "APPROVAL", "PAYMENT", "SYSTEM"] },
+        "read": { "type": "boolean" },
+        "relatedId": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "title", "body", "type", "read", "createdAt"]
+    },
+    "Department": {
+      "title": "Department",
+      "description": "Operational department managed by Main Owner and Admin.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "headName": { "type": "string" },
+        "description": { "type": "string" },
+        "active": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "headName", "description", "active", "createdAt", "updatedAt"]
+    },
+    "Franchise": {
+      "title": "Franchise",
+      "description": "Regional Fubsy Point franchise branch record.",
+      "type": "object",
+      "properties": {
+        "code": { "type": "string" },
+        "name": { "type": "string" },
+        "ownerName": { "type": "string" },
+        "city": { "type": "string" },
+        "state": { "type": "string" },
+        "phone": { "type": "string" },
+        "status": { "type": "string", "enum": ["ACTIVE", "PENDING", "SUSPENDED"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["code", "name", "ownerName", "city", "state", "phone", "status", "createdAt", "updatedAt"]
+    },
+    "SystemConfig": {
+      "title": "SystemConfig",
+      "description": "Non-secret global configuration including region, primary language, Insurance portal links, and WhatsApp support settings.",
+      "type": "object",
+      "properties": {
+        "primaryRegion": { "type": "string" },
+        "primaryLanguage": { "type": "string" },
+        "turtlemintProUrl": { "type": "string" },
+        "tataAigUrl": { "type": "string" },
+        "insuranceBannerUrl": { "type": "string" },
+        "whatsappSupportNumber": { "type": "string" },
+        "whatsappSupportUrl": { "type": "string" },
+        "announcement": { "type": "string" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["updatedAt"]
+    },
+    "AuditLog": {
+      "title": "AuditLog",
+      "description": "Immutable Main Owner & Admin governance audit log.",
+      "type": "object",
+      "properties": {
+        "actorUid": { "type": "string" },
+        "actorEmail": { "type": "string" },
+        "action": { "type": "string" },
+        "targetType": { "type": "string" },
+        "targetId": { "type": "string" },
+        "summary": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["actorUid", "actorEmail", "action", "targetType", "targetId", "summary", "createdAt"]
+    },
+    "SupportTicket": {
+      "title": "SupportTicket",
+      "description": "Customer/Provider support ticket tracked by Admin.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "userName": { "type": "string" },
+        "subject": { "type": "string" },
+        "message": { "type": "string" },
+        "status": { "type": "string", "enum": ["OPEN", "IN_PROGRESS", "RESOLVED", "CLOSED"] },
+        "priority": { "type": "string", "enum": ["LOW", "NORMAL", "HIGH", "URGENT"] },
+        "relatedBookingId": { "type": "string" },
+        "adminReply": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "userName", "subject", "message", "status", "priority", "createdAt", "updatedAt"]
+    },
+    "ProcessedFileRecord": {
+      "title": "ProcessedFileRecord",
+      "description": "Metadata registry for My Processed Files (binary uploads require Firebase Storage).",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "fileName": { "type": "string" },
+        "toolType": { "type": "string" },
+        "mimeType": { "type": "string" },
+        "sizeBytes": { "type": "integer" },
+        "localUri": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "fileName", "toolType", "mimeType", "sizeBytes", "createdAt"]
+    },
+    "SystemBackupRecord": {
+      "title": "SystemBackupRecord",
+      "description": "Cloud JSON backup snapshot of non-PII Fubsy Point ecosystem registry.",
+      "type": "object",
+      "properties": {
+        "createdByUid": { "type": "string" },
+        "createdByEmail": { "type": "string" },
+        "summary": { "type": "string" },
+        "itemCount": { "type": "integer" },
+        "payloadJson": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["createdByUid", "createdByEmail", "summary", "itemCount", "payloadJson", "createdAt"]
+    },
+    "AppErrorLog": {
+      "title": "AppErrorLog",
+      "description": "Automated diagnostic error telemetry submitted by signed-in clients and inspected by Admin.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "source": { "type": "string" },
+        "severity": { "type": "string", "enum": ["INFO", "WARN", "ERROR", "FATAL"] },
+        "message": { "type": "string" },
+        "context": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "source", "severity", "message", "context", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/admins/{userId}": {
+      "schema": { "$ref": "#/entities/AdminRecord" },
+      "description": "Owner/Admin privilege registry."
+    },
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "User profiles containing role and provider approval status."
+    },
+    "/categories/{categoryId}": {
+      "schema": { "$ref": "#/entities/StudioCategory" },
+      "description": "Managed 32+ Fubsy Point studios catalog."
+    },
+    "/departments/{departmentId}": {
+      "schema": { "$ref": "#/entities/Department" },
+      "description": "Organization departments managed by Owner/Admin."
+    },
+    "/franchises/{franchiseId}": {
+      "schema": { "$ref": "#/entities/Franchise" },
+      "description": "Regional franchise branches managed by Owner/Admin."
+    },
+    "/services/{serviceId}": {
+      "schema": { "$ref": "#/entities/StudioService" },
+      "description": "Provider studio services indexed under the 32+ studios."
+    },
+    "/providerApplications/{applicationId}": {
+      "schema": { "$ref": "#/entities/ProviderApplication" },
+      "description": "Service provider approval requests keyed by provider UID."
+    },
+    "/bookings/{bookingId}": {
+      "schema": { "$ref": "#/entities/StudioBooking" },
+      "description": "Studio reservations linking customer and provider."
+    },
+    "/payments/{paymentId}": {
+      "schema": { "$ref": "#/entities/PaymentRecord" },
+      "description": "Payment ledger records for studio bookings."
+    },
+    "/notifications/{notificationId}": {
+      "schema": { "$ref": "#/entities/NotificationItem" },
+      "description": "Per-user in-app notifications."
+    },
+    "/systemConfig/{configId}": {
+      "schema": { "$ref": "#/entities/SystemConfig" },
+      "description": "Global non-secret system settings."
+    },
+    "/auditLogs/{logId}": {
+      "schema": { "$ref": "#/entities/AuditLog" },
+      "description": "Immutable admin audit log trail."
+    },
+    "/supportTickets/{ticketId}": {
+      "schema": { "$ref": "#/entities/SupportTicket" },
+      "description": "Customer and provider support tickets."
+    },
+    "/processedFiles/{fileId}": {
+      "schema": { "$ref": "#/entities/ProcessedFileRecord" },
+      "description": "Metadata registry for My Processed Files."
+    },
+    "/systemBackups/{backupId}": {
+      "schema": { "$ref": "#/entities/SystemBackupRecord" },
+      "description": "Admin-only cloud backup snapshots."
+    },
+    "/errorLogs/{logId}": {
+      "schema": { "$ref": "#/entities/AppErrorLog" },
+      "description": "Automated client/system error telemetry."
+    }
+  }
+}
